@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUM Computer Science Department</title>
+
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: url('./styles/backgroundImage.jpg') center center fixed;
+            background-size: cover;
+        }
+
+        .wrapper {
+            width: 1000px;
+            margin: 10px auto;
+            background: rgba(255, 255, 255, 0.93);
+            border: solid 2px black;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .topbar {
+            background: linear-gradient(45deg, rgba(222, 126, 70, 0.685), #ff5500);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .image-logo {
+            background-color: white;
+            height: 130px;
+            width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: solid 1px black;
+        }
+
+        .image-logo img {
+            height: 100px;
+            width: 100px;
+        }
+
+        .top-right-block {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 0;
+        }
+
+        .bigtitle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bigtitle h1 {
+            color: black;
+        }
+
+        .menu {
+            height: 40px;
+            width: 100%;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            margin-top: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: rgb(17, 17, 17);
+            background-color: #b0b0b0c0;
+            padding: 7px 17px;
+        }
+
+        .two-column-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 3px 1fr;
+            gap: 0;
+            background: #d0d0d0;
+        }
+
+        .middle-line {
+            background: #ffa600;
+            width: 3px;
+            border-radius: 20%;
+            height: 97%;
+            margin-top: 15px;
+        }
+
+        .column {
+            background: #d0d0d0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+
+        .section {
+            margin-top: 10px;
+            padding: 5px 20px;
+            min-height: 0px;
+
+            box-sizing: border-box;
+            overflow-y: auto;
+            text-align: justify;
+            border-bottom: none;
+            position: relative;
+        }
+
+
+        .section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            border-bottom: 2px solid #b0b0b08e;
+        }
+
+
+        .section:first-child::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 5%;
+            width: 90%;
+            border-top: 2px solid #b0b0b08e;
+        }
+
+        .section h2 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .section p {
+            margin: 0;
+            line-height: 1.5;
+            font-size: 12px;
+        }
+
+        .section ul {
+            margin: 6px 0;
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .section1 {
+            padding: 2px 20px;
+            min-height: 10;
+            box-sizing: border-box;
+            overflow-y: auto;
+            text-align: justify;
+            background: #d0d0d0;
+            position: relative;
+        }
+
+        .section1::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 5%;
+            width: 90%;
+        }
+
+        .table {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2px 0;
+            position: relative;
+        }
+
+        .data-table thead tr:first-child th::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 5%;
+            width: 90%;
+            border-top: 2px solid #b0b0b08e;
+        }
+
+        .data-table th,
+        .data-table td {
+            border: 1px solid #666;
+            padding: 4px 12px;
+            text-align: center;
+            position: relative;
+        }
+
+        .data-table th {
+            background-color: grey;
+            color: rgb(21, 20, 20);
+            font-size: 14.5px;
+        }
+
+        .contact-info {
+            margin-top: 10px;
+            line-height: 1.0;
+        }
+
+        .data-table td {
+            background-color: rgba(128, 128, 128, 0.26);
+            font-size: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="topbar">
+            <div class="image-logo">
+                <img src="./styles/logo.png" alt="AUM Logo">
+            </div>
+
+            <div class="top-right-block">
+                <div class="bigtitle">
+                    <h1>Computer Science Department</h1>
+                </div>
+                <div class="menu">
+                    <a href="home.html">Home</a>
+                    <a href="program.html" style="color: rgb(252, 61, 13);">Program Description</a>
+                    <a href="ta-application.html">TA Application</a>
+                    <a href="gpa-calculator.html">GPA Calculator</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="table">
+            <div class="two-column-container">
+
+
+                <div class="column">
+
+                    <div class="section">
+                        <h2>Program Description</h2>
+                        <p>Do you want to know how to design and program the computers powering some of today's greatest
+                            innovations? Ever wondered how your phone knows where the nearest Starbucks is, how Google's
+                            self-driving car is even possible, or how your music and photos live in the cloud?</p>
+                        <p>Maybe you want to know how computers protect businesses — and people — and other
+                            cybersecurity issues.</p>
+                        <p>AUM's Computer Science Program, with a curriculum based on the latest ACM/IEEE
+                            recommendations and an emphasis on high-performance computing, will prepare you for a career
+                            in computer programming, networking, database management, multimedia design or technology
+                            architecture.</p>
+                    </div>
+
+
+                    <div class="section" style="margin-bottom: 30px;">
+                        <h2>Points of Pride</h2>
+                        <ul>
+                            <li>You'll have access to the most powerful computational resources and expertise in the
+                                country through our partnership with the NSF-supported Extreme Science and Engineering
+                                Discovery Environment.</li>
+                            <li>Computer Science faculty are engaged in the private sector, supporting research and
+                                partnerships with national and international user groups and initiatives.</li>
+                        </ul>
+                    </div>
+
+
+                </div>
+
+
+                <div class="middle-line"></div>
+
+
+
+                <div class="column">
+
+                    <div class="section">
+                        <h2>Put Your Degree to Work</h2>
+                        <p><em>Note: While salaries vary depending on several factors including your level of
+                                experience, education and training, and geography and industry, here is a sampling of
+                                the future job growth and salaries in this area.</em></p>
+                        <p>Employment of computer and information technology occupations is projected to grow 12 percent
+                            from 2014 to 2024, faster than the average for all other occupations. The most recent median
+                            annual wage for computer and information technology occupations $79,390 — higher than the
+                            median annual wage for all other occupations.</p>
+                    </div>
+
+                    <div class="section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th colspan="3">U.S Bureau of Labor Statistics sample data</th>
+                                </tr>
+                                <tr>
+                                    <th>Job</th>
+                                    <th>Median Pay</th>
+                                    <th>Job Growth through 2024</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Computer and Information Research Scientist</td>
+                                    <td>$108,360 per year</td>
+                                    <td>11% (2700 more jobs)</td>
+                                </tr>
+                                <tr>
+                                    <td>Computer Network Architects</td>
+                                    <td>$98,430 per year</td>
+                                    <td>9% (12,700 more jobs)</td>
+                                </tr>
+                                <tr>
+                                    <td>Computer Analyst</td>
+                                    <td>$82,710 per year</td>
+                                    <td>21% (118,800 more jobs)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="section">
+                        <h2>For More Information</h2>
+                        <div class="contact-info">
+                            <p>Contact Lei (Lee) Wu. Department of Computer Science and Computer Information Systems
+                                (CSCI) College of Science (CoS), Auburn University at Montgomery (AUM).</p>
+                            <p>Office: Goodwyn Hall 310-Q</p>
+                            <p>E-Mail: lwu@aum.edu</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="section1"></div>
+            <footer
+                style="background-color: #ff4800; color: black; padding: 10px 20px 10px; display: flex; justify-content: space-between; align-items: center; font-family: Arial, sans-serif; font-size: 14px;">
+                <div>
+                    <div>7400 East Drive</div>
+                    <div>Montgomery, AL 36117</div>
+                    <div>Local: 334-244-3000</div>
+                    <div>Toll-Free: 800-227-2649</div>
+                </div>
+                <div style="font-weight: bold; font-size: 14px;">
+                    &copy; 2025 Chinna Nagaraju Medara
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <a href="#" aria-label="Twitter" style="text-decoration: none;">
+                        <img src="./styles//twitter-social-network-logo-.png" alt="Twitter"
+                            style="width: 28px; height: 28px;">
+                    </a>
+                    <a href="#" aria-label="Pinterest" style="text-decoration: none;">
+                        <img src="./styles//pinterest-logo.png" alt="Pinterest" style="width: 28px; height: 28px;">
+                    </a>
+                    <a href="#" aria-label="Facebook" style="text-decoration: none;">
+                        <img src="./styles//facebook-social-network-logo.png" alt="Facebook"
+                            style="width: 28px; height: 28px;">
+                    </a>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

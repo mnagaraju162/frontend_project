@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUM Computer Science Department</title>
+
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: url('./styles/backgroundImage.jpg') center center fixed;
+            background-size: cover;
+        }
+
+        .wrapper {
+            width: 1100px;
+            margin: 10px auto;
+            background: rgba(255, 255, 255, 0.93);
+            border: solid 2px black;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .topbar {
+            background: linear-gradient(45deg, rgba(222, 126, 70, 0.685), #ff5500);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .image-logo {
+            background-color: white;
+            height: 130px;
+            width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: solid 1px black;
+        }
+
+        .image-logo img {
+            height: 100px;
+            width: 100px;
+        }
+
+        .top-right-block {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 0;
+        }
+
+        .bigtitle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bigtitle h1 {
+            color: black;
+        }
+
+        .menu {
+            height: 40px;
+            width: 100%;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            margin-top: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: rgb(17, 17, 17);
+            background-color: #b0b0b0c0;
+            padding: 7px 17px;
+        }
+
+        .two-column-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 3px 1fr;
+            gap: 0;
+            background: #d0d0d0;
+
+        }
+
+        .middle-line {
+            background: #ff4800;
+            width: 3px;
+            border-radius: 20%;
+            margin-top: 20px;
+
+        }
+
+        .column {
+            background: #d0d0d0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section {
+            padding: 5px 10px;
+            min-height: 120px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            border-bottom: none;
+            /* your existing style */
+            border-top: none;
+            /* remove any default border-top */
+            margin-top: 15px;
+        }
+
+        .section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            border-bottom: 2px solid #b0b0b0;
+        }
+
+
+        .section:first-child::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 5%;
+            width: 90%;
+            border-top: 2px solid #b0b0b0;
+        }
+
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section h2 {
+            margin: 0 0 3px 15px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .section p {
+            max-width: 90%;
+            margin: 0 15px 0 17px;
+            line-height: 1.4;
+            font-size: 14px;
+            flex-grow: 1;
+            text-align: justify;
+        }
+
+        .table {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section1 {
+            padding: 10px 20px;
+            height: 80px;
+            box-sizing: border-box;
+            background: #d0d0d0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="topbar">
+            <div class="image-logo">
+                <img src="./styles/logo.png" alt="AUM Logo">
+            </div>
+
+            <div class="top-right-block">
+                <div class="bigtitle">
+                    <h1>Computer Science Department</h1>
+                </div>
+                <div class="menu">
+                    <a href="home.html" style="            color: rgb(252, 61, 13);
+;">Home</a>
+                    <a href="program.html">Program Description</a>
+                    <a href="ta-application.html">TA Application</a>
+                    <a href="gpa-calculator.html">GPA Calculator</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE AREA -->
+        <div class="table">
+            <div class="two-column-container">
+
+                <!-- LEFT COLUMN -->
+                <div class="column">
+
+                    <div class="section">
+                        <h2>Programs of Study</h2>
+                        <p>The department offers the undergraduate major of Computer Science. We also offer two master
+                            degree programs: Computer Science, and Computer Information Systems and Cyber Security.</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>Scholarships</h2>
+                        <p>There are several undergraduate scholarships and graduate assistantships available to
+                            students majoring in Computer Science, and Computer Information Systems and Cyber Security.
+                        </p>
+                    </div>
+
+                    <div class="section">
+                        <h2>Student Clubs and Organizations</h2>
+                        <p>We have three active student clubs – Mathematics Club, Computer Science Club, and Engineering
+                            Club.</p>
+                    </div>
+
+                </div>
+
+                <!-- MIDDLE ORANGE LINE -->
+                <div class="middle-line"></div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="column">
+
+                    <div class="section">
+                        <h2>Faculty and Staff</h2>
+                        <p>The Computer Science faculty and staff are here to help you be successful. We are available
+                            by phone or email and you are welcome to stop by. Click here to find out the best way to
+                            contact us.</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>Academic Advising</h2>
+                        <p>Our advisors are here to help. Proper advising will serve to efficiently guide you through
+                            all the necessary steps towards your academic goals. The combination Computer Science major
+                            and a minor such as Mathematics makes students very attractive to employers.</p>
+                    </div>
+
+                    <div class="section">
+                        <h2>Research Interns and Seminars</h2>
+                        <p>Our faculty conduct various types of research in the areas of mathematical and computing
+                            sciences. Students have opportunities to participate in research projects.</p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="section1"></div>
+            <footer
+                style="background-color: #ff4800; color: black; padding: 10px 20px 10px; display: flex; justify-content: space-between; align-items: center; font-family: Arial, sans-serif; font-size: 14px;">
+                <div>
+                    <div>7400 East Drive</div>
+                    <div>Montgomery, AL 36117</div>
+                    <div>Local: 334-244-3000</div>
+                    <div>Toll-Free: 800-227-2649</div>
+                </div>
+                <div style="font-weight: bold; font-size: 14px;">
+                    &copy; 2025 Chinna Nagaraju Medara
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <a href="#" aria-label="Twitter" style="text-decoration: none;">
+                        <img src="./styles//twitter-social-network-logo-.png" alt="Twitter"
+                            style="width: 28px; height: 28px;">
+                    </a>
+                    <a href="#" aria-label="Pinterest" style="text-decoration: none;">
+                        <img src="./styles//pinterest-logo.png" alt="Pinterest" style="width: 28px; height: 28px;">
+                    </a>
+                    <a href="#" aria-label="Facebook" style="text-decoration: none;">
+                        <img src="./styles//facebook-social-network-logo.png" alt="Facebook"
+                            style="width: 28px; height: 28px;">
+                    </a>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

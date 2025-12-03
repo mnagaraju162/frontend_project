@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Submitted - AUM Computer Science</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .data-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .data-item {
+            margin-bottom: 15px;
+        }
+
+        .data-label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Application Submitted Successfully</h1>
+
+    <div class="data-container">
+        <h2>Your Application Data:</h2>
+        <div id="applicationData">
+            <!-- Data will be displayed here -->
+        </div>
+        <a href="ta-application.html">Submit Another Application</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const data = JSON.parse(localStorage.getItem('taApplicationData'));
+            const container = document.getElementById('applicationData');
+
+            if (data) {
+                container.innerHTML = `
+                    <div class="data-item"><span class="data-label">First Name:</span> ${data.firstName}</div>
+                    <div class="data-item"><span class="data-label">Last Name:</span> ${data.lastName}</div>
+                    <div class="data-item"><span class="data-label">Student ID:</span> ${data.studentId}</div>
+                    <div class="data-item"><span class="data-label">Gender:</span> ${data.gender}</div>
+                    <div class="data-item"><span class="data-label">GPA:</span> ${data.gpa}</div>
+                    <div class="data-item"><span class="data-label">Comments:</span> ${data.comments || 'None'}</div>
+                `;
+
+                // Clear the stored data after displaying
+                localStorage.removeItem('taApplicationData');
+            } else {
+                container.innerHTML = '<p>No application data found.</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>

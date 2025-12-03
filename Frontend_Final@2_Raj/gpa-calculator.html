@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator - AUM Computer Science</title>
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: url('./styles/backgroundImage.jpg') center center fixed;
+            background-size: cover;
+        }
+
+        .wrapper {
+            width: 920px;
+            margin: 15px auto;
+            background: rgba(255, 255, 255, 0.93);
+            border: solid 2px black;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .topbar {
+            background: linear-gradient(45deg, rgba(222, 126, 70, 0.685), #ff5500);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .image-logo {
+            background-color: white;
+            height: 130px;
+            width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: solid 1px black;
+        }
+
+        .image-logo img {
+            height: 100px;
+            width: 100px;
+        }
+
+        .top-right-block {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 0;
+        }
+
+        .bigtitle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bigtitle h1 {
+            color: black;
+        }
+
+        .menu {
+            height: 40px;
+            width: 100%;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            margin-top: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: rgb(17, 17, 17);
+            background-color: #b0b0b0c0;
+            padding: 7px 17px;
+
+
+        }
+
+        .menu a.current {
+            color: rgb(252, 61, 13);
+        }
+
+        .content {
+            padding: 5px 40px;
+            background: #d0d0d0;
+            min-height: 350px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .page-title h1 {
+            font-size: 24px;
+            color: #000;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+        }
+
+        .calculator-container {
+            padding: 15px 30px;
+            border-radius: 5px;
+            max-width: 900px;
+            margin: 0 auto;
+            border-left: solid 2px orange;
+            border-right: solid 2px orange;
+            border-top: solid 2px rgb(128, 125, 125, 0.935);
+            border-bottom: solid 2px rgb(128, 125, 125, 0.935);
+        }
+
+        .titles {
+            display: flex;
+            margin-bottom: 20px;
+            padding-left: 140px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+            text-align: center;
+            margin-left: 120px;
+
+        }
+
+        .section-title:first-child {
+            margin-right: 60px;
+        }
+
+        .grade {
+            margin-left: 80px;
+        }
+
+        .course-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            margin-left: 120px;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .course-label {
+            width: 100px;
+            font-weight: bold;
+            color: #111112;
+            font-size: 12px;
+        }
+
+        .credit-input {
+            width: 100px;
+            padding: 4px 8px;
+            border: 1px solid #2626285b;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 40px;
+            box-sizing: border-box;
+        }
+
+
+        .grade-input {
+            width: 100px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+            margin-left: 150px;
+
+        }
+
+        .gpa-result {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+
+        .gpa-label {
+            width: 100px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .gpa-value {
+            background: #f0f0f0;
+            padding: 4px 15px;
+            border-radius: 1px solid;
+            font-weight: normal;
+            font-size: 18px;
+            min-width: 80px;
+            height: 22px;
+            text-align: center;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-evenly;
+            margin-left: 10px;
+        }
+
+        .btn {
+            padding: 5px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: normal;
+            cursor: pointer;
+
+        }
+
+        .btn:hover {
+            opacity: rgb(132, 125, 125);
+            color: #333;
+        }
+
+        .result-a {
+            margin-left: 40px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="topbar">
+            <div class="image-logo">
+                <img src="./styles/logo.png" alt="AUM Logo">
+            </div>
+
+            <div class="top-right-block">
+                <div class="bigtitle">
+                    <h1>Computer Science Department</h1>
+                </div>
+                <div class="menu">
+                    <a href="home.html">Home</a>
+                    <a href="program.html">Program Description</a>
+                    <a href="ta-application.html">TA Application</a>
+                    <a href="gpa-calculator.html" class="current">GPA Calculator</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="calculator-container">
+                <div class="page-title">
+                    <h1>Find your GPA!</h1>
+                    <p>Enter the number of credit hours for each course, and the letter grade for each of them. At least
+                        2 courses should be entered.</p>
+                </div>
+
+                <div class="titles">
+                    <div class="section-title">Credit Hours</div>
+                    <div class="section-title grade">Grade</div>
+                </div>
+
+                <ul class="course-list">
+                    <li class="course-item">
+                        <span class="course-label">Course 1:</span>
+                        <input type="text" class="credit-input" id="credit1" min="1" max="5">
+                        <input type="text" class="grade-input" id="grade1">
+                    </li>
+                    <li class="course-item">
+                        <span class="course-label">Course 2:</span>
+                        <input type="text" class="credit-input" id="credit2" min="1" max="5">
+                        <input type="text" class="grade-input" id="grade2">
+                    </li>
+                    <li class="course-item">
+                        <span class="course-label">Course 3:</span>
+                        <input type="text" class="credit-input" id="credit3" min="1" max="5">
+                        <input type="text" class="grade-input" id="grade3">
+                    </li>
+                    <li class="course-item">
+                        <span class="course-label">Course 4:</span>
+                        <input type="text" class="credit-input" id="credit4" min="1" max="5">
+                        <input type="text" class="grade-input" id="grade4">
+                    </li>
+                    <li class="course-item">
+                        <span class="course-label">Course 5:</span>
+                        <input type="text" class="credit-input" id="credit5" min="1" max="5">
+                        <input type="text" class="grade-input" id="grade5">
+                    </li>
+
+                    <li class="gpa-result ">
+                        <span class="gpa-label">Avg GPA:</span>
+                        <div class="gpa-value result-a" id="gpaResult"></div>
+                    </li>
+                </ul>
+
+                <div class="button-group">
+                    <button class="btn btn-submit" id="calculateBtn">Submit</button>
+                    <button class="btn btn-reset" id="resetBtn">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <footer
+            style="background-color: #ff4800; color: black; padding: 10px 20px 10px; display: flex; justify-content: space-between; align-items: center; font-family: Arial, sans-serif; font-size: 14px;">
+            <div>
+                <div>7400 East Drive</div>
+                <div>Montgomery, AL 36117</div>
+                <div>Local: 334-244-3000</div>
+                <div>Toll-Free: 800-227-2649</div>
+            </div>
+            <div style="font-weight: bold; font-size: 14px;">
+                &copy; 2025 Chinna Nagaraju Medara
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <a href="#" aria-label="Twitter" style="text-decoration: none;">
+                    <img src="./styles/twitter-social-network-logo-.png" alt="Twitter"
+                        style="width: 28px; height: 28px;">
+                </a>
+                <a href="#" aria-label="Pinterest" style="text-decoration: none;">
+                    <img src="./styles/pinterest-logo.png" alt="Pinterest" style="width: 28px; height: 28px;">
+                </a>
+                <a href="#" aria-label="Facebook" style="text-decoration: none;">
+                    <img src="./styles/facebook-social-network-logo.png" alt="Facebook"
+                        style="width: 28px; height: 28px;">
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- External JavaScript file -->
+    <script src="GPA.js"></script>
+</body>
+
+</html>
