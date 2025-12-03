@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+.pagebg { background: #fff url('bats.gif') repeat; padding: 30px 0; }
+.box { width: 800px; margin: auto; background: #fff; border-radius: 6px; border: 8px solid #000; }
+.boxshadow { box-shadow: 0 0 15px #000; }
+.header { background: linear-gradient(to right, #fff, #ffcc33, #000); color: #000; border-bottom: 4px solid #000; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 10px; }
+.logo { width: 60px; height: 60px; }
+.titlewrap h1 { margin: 0; font-size: 32px; color: #000; }
+.tagline { margin: 0; color: #552200; font-weight: 600; }
+
+/* Fixed navbar styles */
+.navbar {
+  background: #000;
+  border-top: none;
+  border-bottom: none;
+}
+.navbar ul { list-style: none; display: flex; justify-content: space-around; margin: 0; padding: 0; }
+.navbar a { display: block; padding: 12px 16px; color: #fff; text-decoration: none; }
+.navbar a:hover { background: #666; }
+.navbar a.current { color: orange; }
+
+.menuchild { display: none; position: absolute; background: #000; text-align: center; }
+.menuparent:hover .menuchild { display: block; }
+
+.main { background: #fff; padding: 16px; }
+.layouttwo { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+.layoutthree { display: grid; grid-template-columns: 160px 1fr 320px; gap: 16px; }
+
+.leftmenu { padding-top: 6px; }
+.leftlink { display: block; margin: 8px 0; background: #ffa500; color: #000; text-decoration: none; border: 2px solid #000; padding: 6px 10px; border-radius: 3px; }
+.leftlink:hover { color: green; }
+
+.productlist { width: 100%; border-collapse: collapse; }
+.productlist th, .productlist td { padding: 8px; text-align: left; }
+.priceval {
+  text-align: right;
+  font-weight: normal;
+  background: none;
+}
+.productlist td a { color: black; text-decoration: none; }
+.productlist td a:hover { color: orange; }
+
+.cathero { width: 200px; height: auto; border: none; }
+
+.rightcol { background: #f3d29a; padding: 10px 14px; margin-top: 0; margin-bottom: 0; }
+.menuchild { text-align: center; }
+
+.footer { background: linear-gradient(to right, #000, #ffcc33, #fff); text-align: center; padding: 8px; font-size: 12px; }
